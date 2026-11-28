@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>بصيرة | تعلم يناسبك</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#071b2b;--panel:#102b40;--panel2:#16364f;--text:#f4f8fc;--muted:#c1d3e2;--accent:#68e0cf;--gold:#ffd166;--line:#31536a;--scale:1;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}
+html{width:100%;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;opacity:.35;filter:blur(2px)}
+body:before{background:radial-gradient(circle at 25% 30%,#68e0cf44 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#ffd16655 0 2px,transparent 3px),radial-gradient(circle at 55% 15%,#7aa8ff55 0 1px,transparent 3px);background-size:220px 220px,310px 310px,170px 170px;animation:particlesDrift 28s linear infinite}
+body:after{background:radial-gradient(ellipse at 20% 40%,#68e0cf18,transparent 35%),radial-gradient(ellipse at 85% 65%,#ffd16618,transparent 38%);animation:aurora 16s ease-in-out infinite alternate}
+
+body{margin:0;width:100%;min-width:0;overflow-x:hidden;color:var(--text);font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.8;font-size:calc(17px * var(--scale));
+ background:radial-gradient(ellipse at 80% 0%,#12465f 0%,transparent 42%),radial-gradient(ellipse at 15% 65%,#0b2d45 0%,transparent 48%),linear-gradient(160deg,#061522,#071e31 60%,#061827);background-attachment:fixed}
+button,a{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:14px;padding:10px 15px;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s,background .22s}
+button:hover{transform:translateY(-1px);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:active{transform:scale(.97)}
+button.primary{background:var(--accent);color:#052231;font-weight:bold;border-color:transparent;box-shadow:0 6px 20px #68e0cf25}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* High contrast */
+body.high:before,body.high:after{display:none}
+body.high{--bg:#000;--panel:#000;--panel2:#111;--text:#fff;--muted:#fff;--accent:#ffff00;--gold:#00ffff;--line:#fff;background:#000}
+body.high header{background:#000}
+body.high .hero,body.high .card,body.high .feature,body.high .nav-card,body.high .lesson{background:#000;box-shadow:none}
+body.high .hero-art{background:#000}
+body.high button.primary{background:#ffff00;color:#000}
+body.high .logo{background:#ffff00;color:#000}
+
+header{width:100%;padding:16px max(18px,calc((100vw - 1120px)/2));display:flex;gap:18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#061522ee;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);box-shadow:0 12px 40px #020b1480;animation:headerIn .8s var(--ease) backwards}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{position:relative;overflow:hidden;width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(135deg,#68e0cf,#ffd166);color:#09253a;display:grid;place-items:center;font-size:25px;font-weight:900}
+.brand h1{margin:0;font-size:25px}
+.brand small{display:block;color:var(--muted);font-size:13px;margin-top:-4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+main{position:relative;width:100%;max-width:1120px;margin-inline:auto;padding:28px 18px 70px}
+.welcome{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:stretch}
+.hero,.card,.feature,.nav-card,.lesson{min-width:0;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #020b1560}
+.hero,.card{background:linear-gradient(140deg,var(--panel),#0a2235);padding:25px}
+.hero{position:relative;overflow:hidden;animation:rise .8s .12s var(--ease) backwards}
+.hero h2{font-size:32px;margin:0 0 10px;line-height:1.4}
+.hero p{color:var(--muted);max-width:700px}
+.hero-art{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;min-height:220px;font-size:clamp(42px,8vw,90px);background:radial-gradient(circle at 50% 45%,#235b77,#0b2135 65%);animation:rise .9s .2s var(--ease) backwards}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #68e0cf35;border-radius:50%;width:240px;height:240px;animation:ringSpin 18s linear infinite;z-index:-1}
+.hero-art:after{width:320px;height:320px;border-color:#ffd16630;animation-duration:28s;animation-direction:reverse}
+.tag{display:inline-block;padding:4px 10px;border:1px solid var(--accent);color:var(--accent);border-radius:50px;font-size:13px;margin-bottom:10px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.feature{background:var(--panel2);border-radius:18px;padding:18px;animation:rise .65s var(--ease) backwards;transition:transform .35s var(--ease),border-color .35s}
+.feature:nth-child(2){animation-delay:.12s}.feature:nth-child(3){animation-delay:.24s}
+.feature:hover{transform:translateY(-6px);border-color:var(--accent)}
+.feature b{font-size:18px}
+.feature p{margin:7px 0 0;color:var(--muted)}
+
+.section-title{margin:28px 0 12px;font-size:23px;line-height:1.5}
+.lesson-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+.nav-card{padding:16px;background:var(--panel);border-radius:18px}
+.nav-card h3{margin:0 0 8px}
+.nav-card button{width:100%;text-align:right;margin:5px 0}
+.nav-card button[aria-current="step"]{background:var(--accent);color:#052231;font-weight:bold;border-color:transparent}
+body.high .nav-card button[aria-current="step"]{background:#ffff00;color:#000}
+.lesson{background:var(--panel);border-radius:18px;padding:22px;min-height:290px}
+.lesson h3{font-size:25px;margin-top:0;outline:none}
+.lesson p{color:var(--muted)}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.media-box{margin-top:18px;padding:16px;border:1px solid #68e0cf44;border-radius:18px;background:linear-gradient(135deg,#14384c99,#0b2438cc);box-shadow:inset 0 0 30px #68e0cf08}
+.media-box h4{margin:0 0 12px;color:var(--accent)}
+.video-stage{width:100%;max-width:900px;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#020d16;box-shadow:0 16px 38px #0005}
+.video-stage iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#020d16}
+.video-stage video{display:block;width:100%;max-height:520px;aspect-ratio:16/9;object-fit:contain;background:#020d16}
+.video-caption{padding:13px 16px;color:var(--muted);font-size:.95em}
+.video-caption strong{display:block;color:var(--accent);font-size:1.08em;margin-bottom:3px}
+.media-box .status{margin:12px 2px 0}
+.speech-track{margin-top:16px;padding:15px;border:1px solid #68e0cf55;border-radius:15px;background:#071c2dbb}
+.speech-track h5{margin:0 0 9px;color:var(--accent);font-size:1em}
+.speech-line{display:inline;padding:2px 4px;border-radius:6px;color:var(--muted);transition:background .15s,color .15s}
+.speech-line.active{background:#ffd166;color:#102333;box-shadow:0 0 0 2px #ffd16655;font-weight:800}
+.question{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.question[hidden]{display:none}
+.answers{display:grid;gap:9px}
+.answer{width:100%;text-align:right}
+.answer.is-correct{background:var(--accent);color:#052231;border-color:transparent;font-weight:bold}
+.answer.is-wrong{border-color:var(--gold)}
+.feedback{font-weight:bold;margin-top:12px;color:var(--accent);min-height:1.8em}
+
+.skip{position:absolute;right:10px;top:5px;transform:translateY(-250%);transition:transform .2s;background:var(--accent);color:#061b2b;padding:8px;border-radius:8px}
+.skip:focus{transform:none;z-index:99}
+.footer{text-align:center;color:var(--muted);padding:25px 10px}
+.status{font-size:14px;color:var(--muted)}
+
+.progress-track{height:4px;position:fixed;top:0;left:0;right:0;z-index:10;background:#ffffff12;direction:rtl}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));box-shadow:0 0 12px #68e0cf70;transition:width .45s var(--ease)}
+.float-pulse{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:.5;animation:floatDot 7s ease-in-out infinite;pointer-events:none}
+.lesson.anim{animation:panelIn .35s var(--ease) backwards}
+
+@keyframes headerIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ringSpin{from{transform:rotate(0deg) scale(.96)}to{transform:rotate(360deg) scale(1.04)}}
+@keyframes particlesDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,-4%,0) rotate(8deg)}}
+@keyframes aurora{0%{transform:translateX(-3%) scale(.98);opacity:.5}100%{transform:translateX(3%) scale(1.06);opacity:1}}
+@keyframes floatDot{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(18px,-25px);opacity:.7}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:800px){
+ body{font-size:calc(16px * var(--scale))}
+ header{position:relative;flex-direction:column;align-items:stretch;gap:14px;padding:14px 16px}
+ .logo{width:44px;height:44px;flex-basis:44px}
+ .brand h1{font-size:22px}
+ .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .toolbar button{width:100%;min-width:0;padding:9px 8px;font-size:.88em;white-space:normal}
+ main{padding:16px 14px 44px}
+ .welcome{grid-template-columns:minmax(0,1fr);gap:12px}
+ .hero,.lesson,.nav-card,.feature{padding:18px;border-radius:18px}
+ .hero h2{font-size:clamp(24px,7vw,32px)}
+ .hero p{max-width:none}
+ .hero-art{min-height:140px}
+ .hero-art:before{width:160px;height:160px}.hero-art:after{width:230px;height:230px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+ .section-title{font-size:20px;margin:22px 0 10px}
+ .lesson-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .lesson{min-height:0}
+ .lesson h3{font-size:22px;line-height:1.5}
+ .lesson-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lesson-actions button{width:100%;padding:10px 8px}
+ .float-pulse{display:none}
+ .video-stage{border-radius:14px}.video-caption{padding:10px 12px}
+}
+@media(max-width:420px){.lesson-actions{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Premium effects ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+button{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:#ffffff45;transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+button.primary:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff7 50%,transparent 65%);transform:translateX(-130%);animation:sweep 3.6s ease-in-out infinite}
+button.primary:hover{box-shadow:0 10px 34px #68e0cf55}
+.hero,.feature,.nav-card,.lesson{position:relative}
+.hero:after,.feature:after,.nav-card:after,.lesson:after,.media-tile:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#68e0cf22,transparent 60%)}
+.hero:hover:after,.feature:hover:after,.nav-card:hover:after,.lesson:hover:after,.media-tile:hover:after{opacity:1}
+.hero:before,.lesson:before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 72%,var(--accent),var(--gold),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ang 7s linear infinite}
+.feature,.hero-art{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .25s var(--ease),border-color .35s}
+.feature:hover,.hero-art:hover{--ty:-6px}
+.hero-art{text-shadow:0 0 40px #68e0cf90}
+.grad{background:linear-gradient(100deg,var(--accent),var(--gold),#7aa8ff,var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gradMove 6s linear infinite}
+.logo{box-shadow:0 0 0 0 #68e0cf66;animation:logoPulse 3s ease-out infinite}
+.logo:after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,#fffa 50%,transparent 60%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.lesson.anim #pageText>*,.lesson.anim .media-tile{animation:rise .55s var(--ease) backwards}
+.lesson.anim #pageText>:nth-child(2){animation-delay:.12s}
+.nav-card button:hover{transform:translateX(-4px)}
+.answer:hover{transform:translateX(-5px)}
+.answer.is-correct{animation:glow 1.3s ease-out}
+.answer.is-wrong{animation:shake .45s}
+.confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
+.eq{position:fixed;bottom:22px;left:50%;z-index:40;display:flex;align-items:center;gap:5px;padding:10px 18px;border-radius:50px;background:#0b2438ee;border:1px solid var(--accent);backdrop-filter:blur(10px);box-shadow:0 10px 40px #68e0cf30;opacity:0;transform:translate(-50%,30px);pointer-events:none;transition:.4s var(--ease)}
+.eq span{margin-inline-start:8px;font-size:14px;color:var(--accent)}
+.eq i{width:4px;height:20px;border-radius:4px;background:linear-gradient(var(--accent),var(--gold));transform-origin:center;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.45s}.eq i:nth-child(4){animation-delay:-.7s}.eq i:nth-child(5){animation-delay:-.9s}
+body.speaking .eq{opacity:1;transform:translate(-50%,0)}
+body.high .fx,body.high .eq i,body.high .rip,body.high .hero:before,body.high .lesson:before,body.high .hero:after,body.high .lesson:after,body.high button.primary:before,body.high .logo:after{display:none}
+body.high .grad{background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+body.high .video-stage,body.high .media-box,body.high .speech-track{background:#000;box-shadow:none}
+body.high .eq{background:#000}
+@keyframes ang{to{--ang:360deg}}
+@keyframes sweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes gradMove{to{background-position:250% 0}}
+@keyframes logoPulse{0%{box-shadow:0 0 0 0 #68e0cf66}70%,100%{box-shadow:0 0 0 16px #68e0cf00}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes glow{0%{box-shadow:0 0 0 0 #68e0cfaa}100%{box-shadow:0 0 0 22px #68e0cf00}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.2)}}
+@media(max-width:800px){.hero:before,.lesson:before{animation-duration:10s}.eq{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.fx{display:none}}
+
+/* ===== Basira gradual feature expansion ===== */
+.extra-section{margin-top:26px;scroll-margin-top:18px}
+.extra-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.extra-head h2{margin:0;font-size:24px}
+.extra-sub{color:var(--muted);margin:4px 0 0}
+.extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.extra-card{min-width:0;background:linear-gradient(145deg,var(--panel),#0a2235);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #020b1540}
+.extra-card h3{margin:0 0 8px;font-size:19px}
+.extra-card p{color:var(--muted);margin:6px 0}
+.stat-number{font-size:30px;font-weight:900;color:var(--accent);line-height:1.2}
+.stat-label{font-size:14px;color:var(--muted)}
+.extra-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.extra-actions button{flex:1 1 130px}
+.extra-input{width:100%;font:inherit;color:var(--text);background:#071c2d;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.extra-input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.assistant-log{min-height:110px;max-height:260px;overflow:auto;background:#071c2d;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.chat-msg{padding:9px 11px;border-radius:12px;margin:7px 0;max-width:95%;white-space:pre-wrap}
+.chat-msg.bot{background:#16364f;margin-left:auto}
+.chat-msg.user{background:#1b4a53;margin-right:auto}
+.quiz-option{width:100%;text-align:right;margin:5px 0}
+.quiz-option.correct{background:#176b4b;border-color:#68e0cf}
+.quiz-option.wrong{background:#743c38;border-color:#ffd166}
+.mini-progress{height:9px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:8px 0}
+.mini-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s}
+.audio-row,.error-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.audio-row:last-child,.error-row:last-child{border:0}
+.audio-row button{flex:0 0 auto}
+.lab-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.lab-choices button{min-height:54px}
+.success-note{color:var(--accent);font-weight:800;min-height:1.8em}
+.muted-note{color:var(--muted);font-size:13px}
+@media(max-width:800px){.extra-grid{grid-template-columns:1fr}.extra-section{margin-top:20px}.extra-card{padding:16px}.extra-head h2{font-size:21px}}
+@media(max-width:420px){.lab-choices{grid-template-columns:1fr}.audio-row{align-items:flex-start;flex-direction:column}.audio-row button{width:100%}}
+body.high .extra-card,body.high .assistant-log,body.high .extra-input{background:#000;border-color:#fff}
+
+
+/* Navigation drawer and focused learning views */
+.header-main{display:flex;align-items:center;gap:12px}
+.menu-toggle{width:46px;height:46px;display:grid;place-items:center;font-size:23px;padding:0;border-radius:14px}
+.toolbar{align-items:center}
+.drawer-backdrop{position:fixed;inset:0;background:#020914b8;backdrop-filter:blur(5px);z-index:80;opacity:0;visibility:hidden;transition:.25s}
+.drawer{position:fixed;z-index:81;top:0;bottom:0;right:0;width:min(330px,88vw);padding:22px 18px;background:linear-gradient(160deg,#102f46,#071b2b);border-left:1px solid var(--line);box-shadow:-20px 0 60px #0008;transform:translateX(105%);transition:transform .3s var(--ease);overflow:auto}
+body.menu-open .drawer-backdrop{opacity:1;visibility:visible}
+body.menu-open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.drawer-head h2{margin:0;font-size:23px}
+.drawer-nav{display:grid;gap:8px}
+.drawer-nav button{text-align:right;padding:12px 14px;background:#16364f}
+.drawer-nav button[aria-current="page"]{background:var(--accent);color:#052231;font-weight:800}
+.view-hidden{display:none!important}
+.word-token{border-radius:5px;transition:background .12s,color .12s,box-shadow .12s}
+.word-token.active-word{background:#ffd166;color:#102333;box-shadow:0 0 0 2px #ffd16670;font-weight:900}
+body.high .word-token.active-word{background:#ffff00;color:#000;box-shadow:0 0 0 2px #fff}
+.audio-dock{position:fixed;z-index:50;bottom:14px;left:50%;transform:translateX(-50%);width:min(720px,calc(100vw - 24px));display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--accent);border-radius:18px;background:#071b2bf2;backdrop-filter:blur(14px);box-shadow:0 12px 45px #0008}
+.audio-dock.visible{display:flex}
+.audio-dock .audio-state{flex:1 1 100%;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-dock button{padding:8px 12px}
+.audio-dock select{font:inherit;color:var(--text);background:#16364f;border:1px solid var(--line);border-radius:10px;padding:8px;max-width:110px}
+.ui-icon{width:1.08em;height:1.08em;stroke-width:2;vertical-align:-.18em;display:inline-block;flex:0 0 auto}
+.drawer-nav button,.toolbar button,.lesson-actions button,.extra-actions button{display:inline-flex;align-items:center;gap:8px}
+.speech-track{display:none!important}
+@media(max-width:800px){header{position:sticky;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px}.toolbar{display:flex;width:auto;gap:6px}.toolbar button{width:auto;padding:8px 10px}.toolbar #readPage,.toolbar #stopVoice{display:none}.brand h1{font-size:21px}.menu-toggle{flex:0 0 44px}.audio-dock{bottom:8px;border-radius:15px}.audio-dock button{flex:1 1 auto}}
+
+
+/* ===== Approved visual direction: Navy + Teal / No motion / 3D depth ===== */
+:root{
+ --bg:#071827;--panel:#102b40;--panel2:#173b52;--text:#f4f8fc;--muted:#c5d7e5;
+ --accent:#55d6c2;--gold:#8bb8d8;--line:#31566d;
+}
+body{background:linear-gradient(145deg,#061522 0%,#0a263b 52%,#071b2b 100%)!important;background-attachment:fixed}
+body:before,body:after{display:none!important}
+#bg.fx{display:none!important}
+/* Motion is intentionally disabled for a calm, accessible interface. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+button:hover,button:active,.feature:hover,.hero-art:hover,.nav-card button:hover,.answer:hover{transform:none!important}
+.rv{opacity:1!important;transform:none!important}
+.hero,.card,.feature,.nav-card,.lesson,.extra-card,.media-box,.video-stage,.audio-dock{
+ box-shadow:0 3px 0 #294a60,0 12px 28px #020b16a8,0 24px 48px #020b1640!important;
+ border-color:#31566d!important;
+}
+.hero,.lesson{border-top:1px solid #6b91a7!important;border-inline-start:1px solid #496d83!important}
+.feature,.nav-card,.extra-card{border-top:1px solid #52758a!important;border-inline-start:1px solid #3e6177!important}
+button{box-shadow:0 3px 0 #071521,0 7px 16px #020b1670!important}
+button.primary{background:linear-gradient(145deg,#65e2ce,#35bda9)!important;color:#06232b!important;box-shadow:0 3px 0 #167d76,0 8px 18px #020b1680!important}
+.logo{background:linear-gradient(145deg,#55d6c2,#2d9e9b)!important;box-shadow:0 3px 0 #176c70,0 8px 18px #020b1680!important}
+.hero-art{background:linear-gradient(145deg,#174b64,#0b263b)!important;box-shadow:inset 0 2px 0 #ffffff18,0 5px 0 #071521,0 18px 32px #020b1680!important}
+.media-box,.speech-track{background:linear-gradient(145deg,#12374d,#0a2235)!important}
+.audio-dock{background:#0b2438!important;border-color:#55d6c2!important}
+body.high .hero,body.high .card,body.high .feature,body.high .nav-card,body.high .lesson,body.high button{box-shadow:none!important}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">تخطي إلى المحتوى</a>
+<canvas id="bg" class="fx" aria-hidden="true"></canvas>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>جارٍ القراءة…</span></div>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<header aria-label="رأس المنصة">
+ <div class="header-main">
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><i data-lucide="menu" class="ui-icon" aria-hidden="true"></i></button>
+  <div class="brand"><div class="logo" aria-hidden="true">ب</div><div><h1>بصيرة</h1><small>تعلم يصل إليك</small></div></div>
+ </div>
+ <div class="toolbar" role="group" aria-label="أدوات سهولة الوصول">
+  <button type="button" id="contrast" aria-pressed="false">◐ تباين عالٍ</button>
+  <button type="button" id="smaller" aria-label="تصغير الخط">A−</button>
+  <button type="button" id="larger" aria-label="تكبير الخط">A+</button>
+ </div>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="mainDrawer" aria-label="القائمة الرئيسية" aria-hidden="true">
+ <div class="drawer-head"><h2>القائمة الرئيسية</h2><button type="button" id="closeDrawer" aria-label="إغلاق القائمة"><i data-lucide="x" class="ui-icon" aria-hidden="true"></i></button></div>
+ <nav class="drawer-nav">
+  <button type="button" data-view="lesson" aria-current="page"><i data-lucide="book-open" class="ui-icon" aria-hidden="true"></i> الدرس الحالي</button>
+  <button type="button" data-view="dashboard"><i data-lucide="chart-no-axes-column-increasing" class="ui-icon" aria-hidden="true"></i> لوحة متابعة الطالب</button>
+  <button type="button" data-view="assistant"><i data-lucide="bot" class="ui-icon" aria-hidden="true"></i> مساعد بصيرة</button>
+  <button type="button" data-view="quiz"><i data-lucide="brain" class="ui-icon" aria-hidden="true"></i> الاختبارات التفاعلية</button>
+  <button type="button" data-view="audio"><i data-lucide="headphones" class="ui-icon" aria-hidden="true"></i> المكتبة الصوتية</button>
+  <button type="button" data-view="lab"><i data-lucide="microscope" class="ui-icon" aria-hidden="true"></i> معمل التجارب</button>
+  <button type="button" data-view="review"><i data-lucide="notebook-pen" class="ui-icon" aria-hidden="true"></i> مراجعة الأخطاء</button>
+ </nav>
+ <p class="status">اختر القسم الذي تريد فتحه. يمكنك العودة إلى الدرس في أي وقت.</p>
+</aside>
+
+<main id="content" tabindex="-1">
+<span class="float-pulse" aria-hidden="true" style="top:180px;left:7%;animation-delay:-2s"></span>
+<span class="float-pulse" aria-hidden="true" style="top:520px;right:8%;animation-delay:-4s"></span>
+
+<section class="welcome" data-screen="lesson" aria-labelledby="welcome-title">
+ <div class="hero">
+  <span class="tag">منصة تعليمية ميسّرة</span>
+  <h2 id="welcome-title">أهلاً بك في <span class="grad">بصيرة</span></h2>
+  <p>مساحة تعليمية صُممت لتجعل الوصول للمعلومة أسهل. اقرأ المحتوى، استمع إليه، تنقّل بلوحة المفاتيح، وجرّب الأنشطة خطوة بخطوة.</p>
+  <button type="button" class="primary" id="startLesson">ابدأ الدرس التجريبي ←</button>
+  <p class="status">استخدم Tab للتنقل، وEnter أو Space لتفعيل الأزرار، وأسهم اليمين واليسار للتنقل بين أجزاء الدرس، وEsc لإيقاف الصوت.</p>
+  <p class="status" id="voiceStatus" role="status"></p>
+ </div>
+ <div class="hero-art" role="img" aria-label="رمز كتاب مفتوح مع موجات صوتية"><i data-lucide="book-open" class="ui-icon" aria-hidden="true"></i> <i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i></div>
+</section>
+
+<div class="grid" data-screen="lesson" role="list" aria-label="مميزات بصيرة">
+ <article class="feature" role="listitem"><b><i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> محتوى صوتي</b><p>استمع إلى النصوص والأجزاء التعليمية بصوت واضح، مع زر إيقاف في أي وقت.</p></article>
+ <article class="feature" role="listitem"><b>⌨ تنقل سهل</b><p>واجهة واضحة تدعم لوحة المفاتيح، مع ترتيب منطقي للعناصر وتخطي للمحتوى.</p></article>
+ <article class="feature" role="listitem"><b><i data-lucide="notebook-pen" class="ui-icon" aria-hidden="true"></i> نص قابل للقراءة</b><p>نص منظم بعناوين وفقرات، وتكبير حجم الكتابة حسب احتياج الطالب.</p></article>
+</div>
+
+<h2 class="section-title" data-screen="lesson" id="lessonHeading" tabindex="-1">الدرس التجريبي: الحواس الخمس</h2>
+<section class="lesson-layout" data-screen="lesson" aria-labelledby="lessonHeading">
+ <nav class="nav-card" aria-label="أجزاء الدرس">
+  <h3>أجزاء الدرس</h3>
+  <button type="button" data-page="0">١. مقدمة</button>
+  <button type="button" data-page="1">٢. البصر</button>
+  <button type="button" data-page="2">٣. السمع</button>
+  <button type="button" data-page="3">٤. الشم</button>
+  <button type="button" data-page="4">٥. التذوق</button>
+  <button type="button" data-page="5">٦. اللمس</button>
+  <button type="button" data-page="6">٧. ملخص</button>
+  <button type="button" data-page="7">٨. نشاط تفاعلي</button>
+ </nav>
+ <article class="lesson" id="lessonPanel">
+  <h3 id="pageTitle" tabindex="-1">مقدمة</h3>
+  <div id="pageText"></div>
+  <div class="lesson-actions">
+   <button type="button" id="prevPage">→ السابق</button>
+   <button type="button" class="primary" id="nextPage">التالي ←</button>
+   <button type="button" id="speakLesson"><i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> استمع للجزء</button>
+  </div>
+  <section class="media-box" aria-label="وسائط الدرس">
+   <h4><i data-lucide="clapperboard" class="ui-icon" aria-hidden="true"></i> وسائط متعددة للجزء</h4>
+   <div id="mediaContent"></div>
+   <p class="status">شاهد الفيديو داخل الصفحة، ويمكنك تكبيره لعرض التفاصيل بوضوح.</p>
+  </section>
+  <div class="question" id="quizArea" hidden>
+   <h4>نشاط سريع</h4>
+   <p id="quizPrompt">أي حاسة نستخدمها لمعرفة أن الجرس يرن؟</p>
+   <div class="answers" role="group" aria-labelledby="quizPrompt">
+    <button type="button" class="answer" data-answer="wrong">حاسة الشم</button>
+    <button type="button" class="answer" data-answer="correct">حاسة السمع</button>
+    <button type="button" class="answer" data-answer="wrong">حاسة اللمس</button>
+   </div>
+   <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+  </div>
+ </article>
+</section>
+
+
+<section class="extra-section view-hidden" data-screen="dashboard" id="basiraDashboard" aria-labelledby="dashTitle">
+  <div class="extra-head">
+    <div><h2 id="dashTitle"><i data-lucide="chart-no-axes-column-increasing" class="ui-icon" aria-hidden="true"></i> لوحة متابعة الطالب</h2><p class="extra-sub">تابع تقدمك وإنجازاتك في بصيرة</p></div>
+    <button type="button" id="resetBasiraProgress">إعادة ضبط التقدم</button>
+  </div>
+  <div class="extra-grid">
+    <article class="extra-card"><div class="stat-number" id="bPoints">0</div><div class="stat-label">⭐ إجمالي النقاط</div></article>
+    <article class="extra-card"><div class="stat-number" id="bCorrect">0</div><div class="stat-label"><i data-lucide="check-circle-2" class="ui-icon" aria-hidden="true"></i> الإجابات الصحيحة</div></article>
+    <article class="extra-card"><div class="stat-number" id="bDone">0 / 8</div><div class="stat-label"><i data-lucide="book-open" class="ui-icon" aria-hidden="true"></i> أجزاء الدرس التي زرتها</div></article>
+  </div>
+  <article class="extra-card" style="margin-top:12px">
+    <strong>مستوى التعلم</strong><span id="bLevel" style="float:left;color:var(--gold);font-weight:800">مبتدئ</span>
+    <div class="mini-progress"><span id="bLevelBar"></span></div>
+    <p class="muted-note" id="bBadge">ابدأ التعلم واجمع النقاط لتحصل على شارات جديدة</p>
+  </article>
+</section>
+
+<section class="extra-section view-hidden" data-screen="assistant" id="basiraAssistant" aria-labelledby="assistantTitle">
+  <div class="extra-head"><div><h2 id="assistantTitle"><i data-lucide="bot" class="ui-icon" aria-hidden="true"></i> مساعد بصيرة الذكي</h2><p class="extra-sub">اسأل عن الحواس الخمس أو اطلب تبسيط جزء من الدرس</p></div></div>
+  <article class="extra-card">
+    <div class="assistant-log" id="assistantLog" role="log" aria-live="polite">
+      <div class="chat-msg bot">أهلًا بك! أنا مساعد بصيرة. اسألني مثلًا: ما وظيفة العين؟ أو اشرح لي حاسة اللمس.</div>
+    </div>
+    <form id="assistantForm">
+      <label for="assistantQuestion">اكتب سؤالك</label>
+      <input class="extra-input" id="assistantQuestion" autocomplete="off" placeholder="مثال: ما الحواس الخمس؟" required>
+      <div class="extra-actions"><button class="primary" type="submit">إرسال السؤال</button><button type="button" id="assistantSpeak"><i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> استمع لآخر إجابة</button></div>
+    </form>
+    <p class="muted-note">المساعد في هذه النسخة يعمل محليًا بإجابات تعليمية مرتبطة بمحتوى الدرس، ولا يرسل بياناتك إلى أي خدمة خارجية.</p>
+  </article>
+</section>
+
+<section class="extra-section view-hidden" data-screen="quiz" id="basiraQuiz" aria-labelledby="quizTitle">
+  <div class="extra-head"><div><h2 id="quizTitle"><i data-lucide="brain" class="ui-icon" aria-hidden="true"></i> اختبارات تفاعلية</h2><p class="extra-sub">أسئلة متنوعة للتأكد من فهمك</p></div><button type="button" id="newQuiz">سؤال جديد</button></div>
+  <article class="extra-card">
+    <div class="muted-note" id="quizCounter">اختبر معلوماتك</div>
+    <h3 id="extraQuizQuestion">أي حاسة نستخدمها للتعرف على رائحة الزهور؟</h3>
+    <div id="extraQuizOptions"></div>
+    <p class="success-note" id="extraQuizFeedback" role="status" aria-live="polite"></p>
+    <div class="extra-actions"><button type="button" id="quizRead"><i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> اقرأ السؤال</button><button type="button" id="quizNext" class="primary">التالي</button></div>
+  </article>
+</section>
+
+<section class="extra-section view-hidden" data-screen="audio" id="basiraAudio" aria-labelledby="audioTitle">
+  <div class="extra-head"><div><h2 id="audioTitle"><i data-lucide="headphones" class="ui-icon" aria-hidden="true"></i> المكتبة الصوتية</h2><p class="extra-sub">استمع إلى أجزاء الدرس في أي وقت</p></div></div>
+  <article class="extra-card" id="audioLibrary"></article>
+</section>
+
+<section class="extra-section view-hidden" data-screen="lab" id="basiraLab" aria-labelledby="labTitle">
+  <div class="extra-head"><div><h2 id="labTitle"><i data-lucide="microscope" class="ui-icon" aria-hidden="true"></i> معمل التجارب التفاعلي</h2><p class="extra-sub">اربط كل موقف بالحاسة المناسبة</p></div></div>
+  <article class="extra-card">
+    <span class="tag">تجربة قصيرة</span>
+    <h3 id="labPrompt">تريد معرفة لون التفاحة، أي حاسة تستخدم؟</h3>
+    <div class="lab-choices" id="labChoices"></div>
+    <p class="success-note" id="labFeedback" role="status" aria-live="polite"></p>
+    <div class="extra-actions"><button type="button" id="labNext" class="primary">موقف جديد</button><button type="button" id="labRead"><i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> استمع للموقف</button></div>
+  </article>
+</section>
+
+<section class="extra-section view-hidden" data-screen="review" id="basiraReview" aria-labelledby="reviewTitle">
+  <div class="extra-head"><div><h2 id="reviewTitle"><i data-lucide="notebook-pen" class="ui-icon" aria-hidden="true"></i> مراجعة الأخطاء</h2><p class="extra-sub">الأسئلة التي أخطأت فيها محفوظة لتراجعها لاحقًا</p></div><button type="button" id="clearErrors">مسح سجل الأخطاء</button></div>
+  <article class="extra-card" id="errorList"><p class="muted-note">لم تسجل أخطاء بعد. استمر في المحاولة!</p></article>
+</section>
+
+<div class="footer">بصيرة — تجربة أولية توضح فكرة المنصة • التعلم حق للجميع</div>
+</main>
+<div class="audio-dock" id="audioDock" role="region" aria-label="التحكم في القراءة الصوتية">
+ <div class="audio-state" id="audioState">جاهز للاستماع</div>
+ <button type="button" id="pauseResume"><i data-lucide="pause" class="ui-icon" aria-hidden="true"></i> إيقاف مؤقت</button>
+ <button type="button" id="dockStop"><i data-lucide="square" class="ui-icon" aria-hidden="true"></i> إيقاف</button>
+ <label for="speechRate" class="status">السرعة</label>
+ <select id="speechRate" aria-label="سرعة القراءة"><option value="0.75">0.75×</option><option value="0.9" selected>0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+</div>
+
+<script>
+const pages=[
+ {title:'مقدمة',html:'<p>نتعرف في هذا الدرس إلى الحواس التي تساعدنا على فهم العالم من حولنا. كل حاسة تستقبل نوعًا من المعلومات، ويقوم الدماغ بتفسيرها.</p><p>لاحظ كيف نستخدم حواسنا يوميًا للتعرف على الأشياء، والتواصل، والاستمتاع بالبيئة.</p>',speech:'مقدمة. نتعرف في هذا الدرس إلى الحواس التي تساعدنا على فهم العالم من حولنا. كل حاسة تستقبل نوعًا من المعلومات، ويقوم الدماغ بتفسيرها.',media:[],
+ {title:'حاسة البصر',html:'<p><strong>البصر:</strong> يساعدنا على ملاحظة الألوان والأشكال والحركة والتفاصيل عندما تكون الرؤية متاحة.</p><p>نستخدم البصر في قراءة الكلمات، وملاحظة الإشارات، ومشاهدة الأشياء حولنا. ويمكن أن تساعد الصور المكبرة والتباين الواضح في عرض المعلومات.</p>',speech:'حاسة البصر. تساعدنا على ملاحظة الألوان والأشكال والحركة والتفاصيل عندما تكون الرؤية متاحة. نستخدم البصر في قراءة الكلمات وملاحظة الإشارات ومشاهدة الأشياء حولنا.',media:[{src:'videos/VID-20261128-WA0004.mp4',title:'فيديو حاسة البصر',desc:'مشاهد الألوان والمشهد البصري تساعد على توضيح دور العين في ملاحظة ما حولنا.'}],
+ {title:'حاسة السمع',html:'<p><strong>السمع:</strong> يساعدنا على إدراك الأصوات وتمييزها، مثل صوت الكلام أو الموسيقى أو جرس التنبيه.</p><p>تصل الاهتزازات الصوتية إلى الأذن، ثم تنتقل معلومات تساعد الدماغ على تفسير الصوت. من المهم الانتباه إلى الأصوات المحيطة.</p>',speech:'حاسة السمع. تساعدنا على إدراك الأصوات وتمييزها مثل صوت الكلام والموسيقى وجرس التنبيه. تصل الاهتزازات الصوتية إلى الأذن ثم يفسر الدماغ معلومات الصوت.',media:[{src:'videos/VID-20261127-WA0047.mp4',title:'فيديو حاسة السمع',desc:'جرس وأصوات من البيئة مع توضيح تركيب الأذن.'}],
+ {title:'حاسة الشم',html:'<p><strong>الشم:</strong> يمكننا من تمييز روائح مختلفة، مثل رائحة الزهور أو الطعام.</p><p>تساعد الروائح في التعرف على بعض الأشياء، وقد تنبهنا إلى روائح غير مألوفة في المكان.</p>',speech:'حاسة الشم. تمكننا من تمييز روائح مختلفة مثل رائحة الزهور أو الطعام. تساعدنا الروائح في التعرف على بعض الأشياء وقد تنبهنا إلى روائح غير مألوفة.',media:[{src:'videos/VID-20261126-WA0029.mp4',title:'فيديو حاسة الشم',desc:'مشاهد الزهور والطعام لتوضيح التعرّف على الروائح.'}],
+ {title:'حاسة التذوق',html:'<p><strong>التذوق:</strong> يساعدنا على تمييز مذاقات الأطعمة والمشروبات.</p><p>تعمل حاسة التذوق مع حواس أخرى، ومنها الشم، لتكوين تجربة الطعام. نتعرف على مذاقات متعددة أثناء تناول الطعام.</p>',speech:'حاسة التذوق. تساعدنا على تمييز مذاقات الأطعمة والمشروبات. تعمل حاسة التذوق مع حواس أخرى ومنها الشم لتكوين تجربة الطعام.',media:[{src:'videos/VID-20261126-WA0030.mp4',title:'فيديو تمييز المذاقات',desc:'مشاهد تناول الطعام لتوضيح حاسة التذوق.'},{src:'videos/VID-20261126-WA0031.mp4',title:'فيديو التذوق والدماغ',desc:'مشاهد الفاكهة والطعام مع توضيح دور الدماغ في تفسير المعلومات.'}],
+ {title:'حاسة اللمس',html:'<p><strong>اللمس:</strong> يساعدنا على الإحساس بصفات الأشياء مثل الملمس والضغط والحرارة، مع مراعاة السلامة.</p><p>نستطيع تمييز بعض الأشياء من ملمسها، مثل سطح ناعم أو خشن. وتساعدنا هذه الحاسة على التفاعل مع الأشياء من حولنا.</p>',speech:'حاسة اللمس. تساعدنا على الإحساس بصفات الأشياء مثل الملمس والضغط والحرارة مع مراعاة السلامة. نستطيع تمييز سطح ناعم أو خشن.',media:[{src:'videos/VID-20261127-WA0032.mp4',title:'فيديو حاسة اللمس',desc:'مشاهد لمس الأشياء مع توضيح طبقات الجلد والإحساس.'},{src:'videos/VID-20261128-WA0005.mp4',title:'فيديو تمييز الملامس',desc:'مشاهد لمس الدمية والأسطح لتوضيح الإحساس بالملمس.'}],
+ {title:'ملخص الدرس',html:'<p>الحواس الخمس هي البصر والسمع والشم والتذوق واللمس. تستقبل الحواس معلومات من البيئة، ويساعد الدماغ على تفسيرها.</p><p>قد تختلف الطريقة التي يعتمد بها كل شخص على الحواس، ويمكن استخدام أدوات ووسائط ميسّرة لدعم الوصول إلى المعلومات.</p>',speech:'ملخص الدرس. الحواس الخمس هي البصر والسمع والشم والتذوق واللمس. تستقبل الحواس معلومات من البيئة ويساعد الدماغ على تفسيرها. يمكن استخدام أدوات ووسائط ميسرة لدعم الوصول إلى المعلومات.',media:[],
+ {title:'نشاط تفاعلي',html:'<p>اختبر فهمك باختيار الإجابة الصحيحة للسؤال التالي. يمكنك التنقل بين الاختيارات باستخدام لوحة المفاتيح.</p>',speech:'نشاط تفاعلي. اختبر فهمك. أي حاسة نستخدمها لمعرفة أن الجرس يرن؟ الاختيارات: حاسة الشم، حاسة السمع، حاسة اللمس.',media:[]
+];
+
+const $=id=>document.getElementById(id);
+const title=$('pageTitle'),body=$('pageText'),mediaContent=$('mediaContent'),quiz=$('quizArea'),prev=$('prevPage'),next=$('nextPage'),
+      feedback=$('feedback'),panel=$('lessonPanel'),voiceStatus=$('voiceStatus'),
+      navBtns=[...document.querySelectorAll('[data-page]')],answers=[...document.querySelectorAll('.answer')];
+const canSpeak=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current=0,size=1;
+
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+/* Voice: keep the learner in place and highlight the spoken word in the lesson text */
+let activeUtterance=null, voicePaused=false, speechRate=.9, currentSpokenText='', spokenCharIndex=0, spokenTargetIndex=0, renderedRawHTML='', highlightLessonSpeech=false, highlightTimer=null, speechStartedAt=0, speechEstimatedDuration=0, gotBoundary=false;
+function clearWordHighlight(){document.querySelectorAll('.active-word').forEach(n=>n.classList.remove('active-word'))}
+function setAudioDock(on){$('audioDock').classList.toggle('visible',!!on)}
+function stopSpeech(){if(highlightTimer){clearInterval(highlightTimer);highlightTimer=null}if(canSpeak)speechSynthesis.cancel();activeUtterance=null;voicePaused=false;document.body.classList.remove('speaking');clearWordHighlight();setAudioDock(false);$('pauseResume').innerHTML='<i data-lucide="pause" class="ui-icon" aria-hidden="true"></i> إيقاف مؤقت';$('audioState').textContent='تم إيقاف القراءة'}
+function pickVoice(){const v=speechSynthesis.getVoices();return v.find(x=>/^ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))}
+function normalizeWord(w){return String(w||'').toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,'').replace(/[،؛,.!?؟:()«»“”]/g,'').trim()}
+function prepareWordTargets(){
+ const root=$('pageText');if(!root)return [];
+ if(renderedRawHTML)root.innerHTML=renderedRawHTML;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{const text=node.nodeValue,frag=document.createDocumentFragment();const re=/\S+/g;let m,last=0;while((m=re.exec(text))){if(m.index>last)frag.append(document.createTextNode(text.slice(last,m.index)));const span=document.createElement('span');span.className='word-token';span.textContent=m[0];frag.append(span);last=re.lastIndex}if(last<text.length)frag.append(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node)});
+ return [...root.querySelectorAll('.word-token')];
+}
+function speak(txt,targetStart=0,highlightLesson=false){
+ if(!canSpeak){voiceStatus.textContent='ميزة قراءة النص غير مدعومة في هذا المتصفح.';return}
+ stopSpeech();currentSpokenText=String(txt);spokenCharIndex=0;spokenTargetIndex=targetStart;highlightLessonSpeech=highlightLesson;gotBoundary=false;const targets=highlightLessonSpeech?prepareWordTargets():[];const spokenWords=currentSpokenText.match(/\S+/g)||[];let lastTarget=Math.max(-1,targetStart-1);
+ const updateWord=(charIndex)=>{
+  spokenCharIndex=charIndex;if(!targets.length)return;const before=currentSpokenText.slice(0,Math.max(0,charIndex)).match(/\S+/g)||[];const wi=Math.min(spokenWords.length-1,before.length);spokenTargetIndex=Math.max(0,lastTarget);const wanted=normalizeWord(spokenWords[wi]);
+  let found=-1;for(let j=Math.max(0,lastTarget);j<targets.length;j++){if(normalizeWord(targets[j].textContent)===wanted){found=j;break}}
+  if(found<0&&targets.length){found=Math.min(targets.length-1,Math.max(0,Math.round(wi/Math.max(1,spokenWords.length-1)*(targets.length-1))))}
+  if(found>=0){clearWordHighlight();targets[found].classList.add('active-word');lastTarget=found;}
+ };
+ const u=new SpeechSynthesisUtterance(currentSpokenText);activeUtterance=u;u.lang='ar-EG';u.rate=speechRate;const ar=pickVoice();if(ar){u.voice=ar;u.lang=ar.lang;voiceStatus.textContent=''}else if(speechSynthesis.getVoices().length){voiceStatus.textContent='لم يتم العثور على صوت عربي في جهازك؛ قد تكون القراءة غير واضحة.'}
+ u.onstart=()=>{document.body.classList.add('speaking');setAudioDock(true);$('audioState').textContent='جارٍ قراءة: '+(pages[current]?.title||'النص');if(highlightLessonSpeech){speechStartedAt=Date.now();speechEstimatedDuration=Math.max(1200,currentSpokenText.length/(11*Math.max(.5,speechRate))*1000);highlightTimer=setInterval(()=>{if(!gotBoundary&&activeUtterance===u){const progress=Math.min(.98,(Date.now()-speechStartedAt)/speechEstimatedDuration);updateWord(Math.floor(progress*currentSpokenText.length))}},220)}};
+ u.onboundary=e=>{if(typeof e.charIndex==='number'){gotBoundary=true;if(highlightTimer){clearInterval(highlightTimer);highlightTimer=null}updateWord(e.charIndex)}};
+ u.onend=()=>{
+  if(activeUtterance!==u)return;
+  if(highlightTimer){clearInterval(highlightTimer);highlightTimer=null}
+  // بعض إصدارات Android قد تُنهي utterance بعد pause؛ لا نغلق لوحة التحكم ولا نعلن اكتمال القراءة.
+  if(voicePaused){activeUtterance=null;document.body.classList.remove('speaking');$('audioState').textContent='متوقف مؤقتًا — اضغط استكمال لمتابعة القراءة';setAudioDock(true);return}
+  document.body.classList.remove('speaking');clearWordHighlight();setAudioDock(false);activeUtterance=null;voicePaused=false;
+ };
+ u.onerror=(event)=>{
+  if(activeUtterance===u){
+   if(voicePaused && (event.error==='interrupted'||event.error==='canceled')){activeUtterance=null;$('audioState').textContent='متوقف مؤقتًا — اضغط استكمال لمتابعة القراءة';setAudioDock(true);return}
+   if(highlightTimer){clearInterval(highlightTimer);highlightTimer=null}
+   document.body.classList.remove('speaking');setAudioDock(false);activeUtterance=null;clearWordHighlight();voicePaused=false;
+   voiceStatus.textContent='تعذر تشغيل الصوت. حاول الاستكمال أو إعادة تشغيل القراءة.';
+  }
+ };
+ speechSynthesis.speak(u);
+}
+function togglePause(){
+ if(!canSpeak)return;
+ if(!voicePaused){
+  if(!activeUtterance)return;
+  voicePaused=true;
+  if(highlightTimer){clearInterval(highlightTimer);highlightTimer=null}
+  speechSynthesis.pause();
+  $('pauseResume').innerHTML='<i data-lucide="play" class="ui-icon" aria-hidden="true"></i> استكمال';
+  $('audioState').textContent='القراءة متوقفة مؤقتًا';
+  setAudioDock(true);
+  if(window.lucide)lucide.createIcons();
+  return;
+ }
+ // استكمال المحرك الأصلي إن كان ما زال يحتفظ بالقراءة؛ وإلا أعد النطق من آخر موضع معروف.
+ const canResumeNative=!!activeUtterance && speechSynthesis.paused;
+ if(canResumeNative){speechSynthesis.resume();voicePaused=false;$('pauseResume').innerHTML='<i data-lucide="pause" class="ui-icon" aria-hidden="true"></i> إيقاف مؤقت';$('audioState').textContent='استكمال القراءة';setAudioDock(true);if(window.lucide)lucide.createIcons();return;}
+ const remainder=currentSpokenText.slice(Math.max(0,spokenCharIndex));
+ const target=spokenTargetIndex;
+ voicePaused=false;
+ if(remainder.trim())speak(remainder,target,highlightLessonSpeech);
+ else stopSpeech();
+}
+$('pauseResume').addEventListener('click',togglePause);$('dockStop').addEventListener('click',stopSpeech);$('speechRate').addEventListener('change',e=>{speechRate=Number(e.target.value)||.9;if(activeUtterance){const txt=currentSpokenText.slice(spokenCharIndex);const target=spokenTargetIndex;const paused=voicePaused; speak(txt,target,true);if(paused){speechSynthesis.pause();voicePaused=true;$('pauseResume').innerHTML='<i data-lucide="play" class="ui-icon" aria-hidden="true"></i> استكمال'}}});
+/* Lesson */
+function render(moveFocus){
+ const p=pages[current];
+ title.textContent=p.title;
+ body.innerHTML=p.html;renderedRawHTML=p.html;
+ const v=p.media;
+ mediaContent.innerHTML=(p.media&&p.media.length)?p.media.map(v=>'<div class="video-stage"><video controls playsinline preload="metadata" aria-label="'+v.title+'"><source src="'+v.src+'" type="video/mp4">المتصفح لا يدعم تشغيل الفيديو.</video><div class="video-caption"><strong>'+v.title+'</strong>'+v.desc+'<br><span>استخدم أزرار التشغيل للتحكم في الفيديو.</span></div></div>').join(''):'<p>لا يوجد فيديو مخصص لهذا الجزء حاليًا.</p>';
+ quiz.hidden=current!==pages.length-1;
+ prev.disabled=current===0;
+ next.disabled=current===pages.length-1;
+ feedback.textContent='';
+ answers.forEach(a=>a.classList.remove('is-correct','is-wrong'));
+ navBtns.forEach((b,i)=>i===current?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ $('progressFill').style.width=((current+1)/pages.length*100)+'%';
+ panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+ if(moveFocus)title.focus({preventScroll:true});
+}
+function go(i,moveFocus=true){
+ const n=Math.max(0,Math.min(pages.length-1,i));
+ if(n!==current)stopSpeech();
+ current=n;render(moveFocus);
+}
+
+navBtns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.page)));
+prev.addEventListener('click',()=>go(current-1));
+next.addEventListener('click',()=>go(current+1));
+$('startLesson').addEventListener('click',()=>{
+ go(0,false);
+ $('lessonHeading').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
+ $('lessonHeading').focus({preventScroll:true});
+});
+
+/* Quiz */
+answers.forEach(b=>b.addEventListener('click',()=>{
+ const ok=b.dataset.answer==='correct';
+ answers.forEach(a=>a.classList.remove('is-correct','is-wrong'));
+ b.classList.add(ok?'is-correct':'is-wrong');
+ const msg=ok?'إجابة صحيحة! أحسنت.':'حاول مرة أخرى. استمع للسؤال وفكر في الصوت.';
+ feedback.textContent=msg;
+ speak(msg);fx(ok,b);
+}));
+
+/* Voice buttons: read the text currently rendered in the lesson, without changing the page. */
+$('speakLesson').addEventListener('click',()=>speak(body.innerText.trim(),0,true));
+
+/* Accessibility settings (saved between visits) */
+const contrastBtn=$('contrast');
+function setContrast(on){
+ document.body.classList.toggle('high',on);
+ contrastBtn.setAttribute('aria-pressed',String(on));
+ store('basira_contrast',on?'1':'0');
+}
+function setSize(v){
+ size=Math.round(Math.max(.85,Math.min(1.35,v))*100)/100;
+ document.documentElement.style.setProperty('--scale',size);
+ store('basira_size',String(size));
+}
+contrastBtn.addEventListener('click',()=>setContrast(!document.body.classList.contains('high')));
+$('larger').addEventListener('click',()=>setSize(size+.1));
+$('smaller').addEventListener('click',()=>setSize(size-.1));
+
+/* Keyboard shortcuts (RTL: left arrow = forward) */
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select'))return;
+ if(e.key==='ArrowLeft'){e.preventDefault();go(current+1)}
+ else if(e.key==='ArrowRight'){e.preventDefault();go(current-1)}
+ else if(e.key==='Escape'){stopSpeech()}
+});
+
+/* Init */
+if(canSpeak){speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{if(pickVoice())voiceStatus.textContent=''})}
+addEventListener('pagehide',stopSpeech);
+if(load('basira_contrast')==='1')setContrast(true);
+const savedSize=parseFloat(load('basira_size'));
+if(!isNaN(savedSize))setSize(savedSize);
+render(false);
+
+/* ===== Premium effects ===== */
+(()=>{
+ const c=$('bg'),x=c.getContext('2d'),m={x:-1e3,y:-1e3};let w,h,P=[];
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;P=Array.from({length:Math.min(80,Math.floor(w*h/20000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.5+.7,g:Math.random()<.25}))}
+ addEventListener('resize',rs);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});rs();
+ if(reduceMotion)return;
+ (function f(){
+  x.clearRect(0,0,w,h);
+  if(!document.body.classList.contains('high')&&!document.hidden){
+   P.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+    const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
+    if(d<140&&d>0){p.x+=dx/d*.8;p.y+=dy/d*.8}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fillStyle=p.g?'#ffd166aa':'#68e0cfaa';x.fill();
+    for(let j=i+1;j<P.length;j++){const q=P[j],l=Math.hypot(p.x-q.x,p.y-q.y);
+     if(l<120){x.strokeStyle='rgba(104,224,207,'+(.16*(1-l/120))+')';x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+    if(d<170){x.strokeStyle='rgba(255,209,102,'+(.3*(1-d/170))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}
+   });
+  }
+  requestAnimationFrame(f);
+ })();
+})();
+
+/* Spotlight + 3D tilt */
+document.addEventListener('pointermove',e=>{
+ const t=e.target.closest&&e.target.closest('.hero,.feature,.nav-card,.lesson,.hero-art');
+ if(!t)return;
+ const r=t.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ t.style.setProperty('--mx',px+'px');t.style.setProperty('--my',py+'px');
+ if(!reduceMotion&&e.pointerType==='mouse'&&t.matches('.feature,.hero-art')){
+  t.style.setProperty('--rx',((.5-py/r.height)*10).toFixed(1)+'deg');
+  t.style.setProperty('--ry',((px/r.width-.5)*10).toFixed(1)+'deg');
+ }
+});
+document.addEventListener('pointerout',e=>{
+ const t=e.target.closest&&e.target.closest('.feature,.hero-art');
+ if(t&&!t.contains(e.relatedTarget)){t.style.removeProperty('--rx');t.style.removeProperty('--ry')}
+});
+
+/* Ripple */
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest&&e.target.closest('button');
+ if(!b||b.disabled||reduceMotion)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+ s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+ b.appendChild(s);setTimeout(()=>s.remove(),650);
+});
+
+/* Quiz feedback: confetti on success */
+function fx(ok,b){
+ if(reduceMotion||!ok)return;
+ const c=document.createElement('canvas');c.className='confetti';c.width=innerWidth;c.height=innerHeight;c.setAttribute('aria-hidden','true');
+ document.body.appendChild(c);
+ const g=c.getContext('2d'),r=b.getBoundingClientRect(),cols=['#68e0cf','#ffd166','#7aa8ff','#ffffff','#ff8fa3'];
+ const q=Array.from({length:100},()=>({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*15,vy:-Math.random()*14-3,s:Math.random()*7+4,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[Math.random()*5|0]}));
+ let t=0;
+ (function f(){
+  g.clearRect(0,0,c.width,c.height);
+  q.forEach(p=>{p.vy+=.36;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});
+  if(++t<120)requestAnimationFrame(f);else c.remove();
+ })();
+}
+
+/* Scroll reveal */
+if('IntersectionObserver' in window&&!reduceMotion){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.1});
+ document.querySelectorAll('.section-title,.lesson-layout,.footer').forEach(el=>{el.classList.add('rv');io.observe(el)});
+}
+
+/* ===== Basira learning features: additive layer, original lesson content untouched ===== */
+(()=>{
+ const KEY='basira_learning_v1';
+ const makeDefaults=()=>({points:0,correct:0,visited:[],errors:[],answered:[]});
+ let data;
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null')||{};data={...makeDefaults(),...saved,visited:Array.isArray(saved.visited)?saved.visited:[],errors:Array.isArray(saved.errors)?saved.errors:[],answered:Array.isArray(saved.answered)?saved.answered:[]}}catch(e){data=makeDefaults()}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+ const el=id=>document.getElementById(id);
+ const safeSpeak=txt=>{if(typeof speak==='function')speak(txt)};
+ const award=(n)=>{data.points+=n;save();dashboard()};
+ const markVisited=()=>{if(!data.visited.includes(current)){data.visited.push(current);save();dashboard()}};
+ const dashboard=()=>{
+  el('bPoints').textContent=data.points;
+  el('bCorrect').textContent=data.correct;
+  el('bDone').textContent=data.visited.length+' / '+pages.length;
+  const level=data.points>=100?'خبير الحواس':data.points>=50?'مستكشف نشيط':data.points>=20?'متعلم مجتهد':'مبتدئ';
+  el('bLevel').textContent=level;
+  el('bLevelBar').style.width=Math.min(100,data.points%100)+'%';
+  el('bBadge').textContent=data.points>=100?'حصلت على شارة خبير الحواس':data.points>=50?'اقتربت من مستوى خبير الحواس':data.points>=20?'حصلت على شارة المتعلم المجتهد':'اجمع 20 نقطة للحصول على أول شارة';
+ };
+ const renderErrors=()=>{
+  const box=el('errorList');
+  if(!data.errors.length){box.innerHTML='<p class="muted-note">لم تسجل أخطاء بعد. استمر في المحاولة!</p>';return}
+  box.replaceChildren();
+  data.errors.slice().reverse().forEach((q)=>{
+   const row=document.createElement('div');row.className='error-row';
+   const info=document.createElement('div');
+   const question=document.createElement('strong');question.textContent=q.question;
+   const detail=document.createElement('p');detail.className='muted-note';detail.textContent='إجابتك: '+q.chosen+' • الصحيحة: '+q.answer;
+   info.append(question,detail);
+   const btn=document.createElement('button');btn.type='button';btn.innerHTML='<i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> استمع';btn.addEventListener('click',()=>safeSpeak(q.question+'. الإجابة الصحيحة: '+q.answer));
+   row.append(info,btn);box.append(row);
+  });
+ };
+ dashboard();renderErrors();
+ // Hamburger navigation: show one workspace at a time to avoid a crowded page.
+ const drawer=$('mainDrawer'),menuToggle=$('menuToggle');
+ const closeMenu=()=>{document.body.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');drawer.setAttribute('aria-hidden','true')};
+ const openMenu=()=>{document.body.classList.add('menu-open');menuToggle.setAttribute('aria-expanded','true');drawer.setAttribute('aria-hidden','false')};
+ menuToggle.addEventListener('click',()=>document.body.classList.contains('menu-open')?closeMenu():openMenu());
+ $('closeDrawer').addEventListener('click',closeMenu);$('drawerBackdrop').addEventListener('click',closeMenu);
+ const setView=view=>{document.querySelectorAll('[data-screen]').forEach(n=>n.classList.toggle('view-hidden',n.dataset.screen!==view));document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view?'page':'false'));closeMenu();window.scrollTo({top:0,behavior:'smooth'});};
+ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))closeMenu()});
+ const originalRender=render;
+ render=function(moveFocus){originalRender(moveFocus);markVisited()};
+ markVisited();
+
+ /* Assistant responses are grounded in the existing five-senses lesson */
+ const knowledge=[
+  {keys:['الحواس الخمس','ما الحواس','عدد الحواس'],answer:'الحواس الخمس هي البصر والسمع والشم والتذوق واللمس. تستقبل الحواس معلومات من البيئة، ويساعد الدماغ على تفسيرها.'},
+  {keys:['البصر','العين','نرى','الرؤية'],answer:'حاسة البصر تساعدنا على ملاحظة الألوان والأشكال والحركة والتفاصيل. نستخدمها في قراءة الكلمات وملاحظة الإشارات ومشاهدة الأشياء.'},
+  {keys:['السمع','الأذن','الصوت','الجرس'],answer:'حاسة السمع تساعدنا على إدراك الأصوات وتمييزها. تصل الاهتزازات الصوتية إلى الأذن، ثم تنتقل معلومات يساعد الدماغ على تفسيرها.'},
+  {keys:['الشم','الأنف','الرائحة','روائح'],answer:'حاسة الشم تمكننا من تمييز روائح مختلفة، مثل رائحة الزهور أو الطعام، وقد تنبهنا إلى روائح غير مألوفة.'},
+  {keys:['التذوق','اللسان','المذاق','طعم'],answer:'حاسة التذوق تساعدنا على تمييز مذاقات الأطعمة والمشروبات، وتعمل مع حواس أخرى ومنها الشم.'},
+  {keys:['اللمس','الجلد','ملمس','ناعم','خشن'],answer:'حاسة اللمس تساعدنا على الإحساس بصفات الأشياء مثل الملمس والضغط والحرارة، مع مراعاة السلامة.'},
+  {keys:['الدماغ','المخ'],answer:'الدماغ يفسر المعلومات التي تستقبلها الحواس ويساعدنا على فهم ما يحدث حولنا.'},
+  {keys:['ملخص','لخص','مراجعة'],answer:'ملخص الدرس: الحواس الخمس هي البصر والسمع والشم والتذوق واللمس. تستقبل الحواس معلومات من البيئة، ويساعد الدماغ على تفسيرها.'}
+ ];
+ let lastAnswer='أهلًا بك في بصيرة.';
+ const addChat=(txt,who)=>{
+  const node=document.createElement('div');node.className='chat-msg '+who;node.textContent=txt;el('assistantLog').append(node);el('assistantLog').scrollTop=el('assistantLog').scrollHeight;
+ };
+ el('assistantForm').addEventListener('submit',e=>{
+  e.preventDefault();const q=el('assistantQuestion').value.trim();if(!q)return;
+  addChat(q,'user');
+  const normalized=q.replace(/[ًٌٍَُِّْـ؟?!.,]/g,'').toLowerCase();
+  const found=knowledge.find(k=>k.keys.some(w=>normalized.includes(w)));
+  lastAnswer=found?found.answer:'أقدر أساعدك في موضوع الحواس الخمس. اسألني عن البصر أو السمع أو الشم أو التذوق أو اللمس، أو اطلب ملخص الدرس.';
+  addChat(lastAnswer,'bot');el('assistantQuestion').value='';
+ });
+ el('assistantSpeak').addEventListener('click',()=>safeSpeak(lastAnswer));
+
+ /* Audio library uses the existing lesson narration text */
+ const audio=el('audioLibrary');
+ pages.forEach((p,i)=>{
+  const row=document.createElement('div');row.className='audio-row';
+  const name=document.createElement('strong');name.textContent=(i+1)+'. '+p.title;
+  const btn=document.createElement('button');btn.type='button';btn.innerHTML='<i data-lucide="volume-2" class="ui-icon" aria-hidden="true"></i> استمع';
+  btn.addEventListener('click',()=>{go(i,false);safeSpeak(p.speech)});
+  row.append(name,btn);audio.append(row);
+ });
+
+ /* Multi-question quiz: 25 questions, mixed difficulty */
+ const bank=[
+ ['أي حاسة تميز رائحة الزهور؟',['البصر','الشم','اللمس','السمع'],1,'سهل'],
+ ['أي عضو يرتبط بحاسة السمع؟',['الأذن','العين','اللسان','الجلد'],0,'سهل'],
+ ['ما الحاسة التي تلاحظ الألوان؟',['التذوق','الشم','البصر','السمع'],2,'سهل'],
+ ['أي حاسة تميز مذاق الطعام؟',['التذوق','السمع','اللمس','البصر'],0,'سهل'],
+ ['تمييز السطح الناعم والخشن يعتمد على؟',['البصر','اللمس','الشم','السمع'],1,'سهل'],
+ ['من يفسر المعلومات التي تستقبلها الحواس؟',['الدماغ','القلب','المعدة','القدم'],0,'سهل'],
+ ['عندما يرن الجرس نستخدم حاسة؟',['الشم','السمع','التذوق','اللمس'],1,'سهل'],
+ ['أي موقف يعتمد أساسًا على البصر؟',['قراءة الكلمات','تمييز رائحة العطر','سماع التنبيه','الإحساس بالحرارة'],0,'سهل'],
+ ['أغمضت عينيك ولمست قماشًا، ما الحاسة التي تعرفك ملمسه؟',['الشم','اللمس','البصر','التذوق'],1,'متوسط'],
+ ['لماذا قد يصعب تمييز نكهة الطعام عند الإصابة بالزكام؟',['لأن السمع يتوقف','لأن الشم يساهم في إدراك النكهة','لأن الجلد لا يشعر','لأن العين لا ترى الطعام'],1,'متوسط'],
+ ['رأيت دخانًا دون أن تسمع صوتًا، ما الحاسة التي نبهتك؟',['التذوق','اللمس','البصر','السمع'],2,'متوسط'],
+ ['لمس كوب دافئ بحذر ينقل أي معلومة؟',['لونه','درجة حرارته','رائحته','صوته'],1,'متوسط'],
+ ['أي عبارة تصف العلاقة الصحيحة بين الحواس والدماغ؟',['كل حاسة تفسر وحدها','الحواس تستقبل والدماغ يفسر','الدماغ لا يحتاج معلومات','حاسة واحدة تقوم بكل الوظائف'],1,'متوسط'],
+ ['سمعت صوتًا ثم التفت لتعرف مصدره، ما الحاستان المشاركتان؟',['السمع والبصر','الشم والتذوق','اللمس والشم','التذوق والبصر'],0,'متوسط'],
+ ['أي اختيار يوضح استخدام حاستين معًا عند تناول وجبة؟',['رؤية الطعام وتذوقه','سماع الجرس ولمس الكتاب','شم العطر وسماع الموسيقى','لمس الطاولة ورؤية النافذة'],0,'متوسط'],
+ ['في مكان مظلم جدًا، أي مهمة تصبح أصعب مباشرة؟',['تمييز رائحة الطعام','معرفة لون جسم','سماع صوت','الإحساس بملمس سطح'],1,'متوسط'],
+ ['طالب يظن أن معرفة سخونة الماء تكون بالنظر فقط. ما التصحيح الأدق؟',['النظر يحدد الحرارة بدقة','اللمس يشعر بالحرارة مع تجنب الخطر','الشم مسؤول عن الحرارة','التذوق طريقة آمنة'],1,'صعب'],
+ ['وجدت مادة تنظيف قوية الرائحة. ما التصرف الأكثر أمانًا؟',['استنشاقها بعمق','تذوق نقطة','الابتعاد وإبلاغ شخص بالغ','لمسها باليد'],2,'صعب'],
+ ['سمعت صوت سيارة ولم ترها، ما المعلومة التي وفرتها حاسة السمع؟',['لون السيارة','وجود صوت ومصدر محتمل','ملمس الطريق','رائحة الوقود'],1,'صعب'],
+ ['لاحظت تغير رائحة الطعام قبل تذوقه. ما الاستنتاج المناسب؟',['الشم يساعد في ملاحظة تغير الطعام','الشم يحدد اللون','اللمس يفسر الرائحة','السمع يحدد الصلاحية دائمًا'],0,'صعب'],
+ ['أي مثال يوضح تعاون الحواس؟',['قراءة لافتة فقط','رؤية الطعام وشمه وتذوقه','سماع صوت فقط','لمس سطح والعينان مغلقتان'],1,'صعب'],
+ ['ما التسلسل المبسط الصحيح عند سماع صوت؟',['تستقبل الأذن الصوت ثم يفسر الدماغ المعلومات','يفسر الجلد الصوت ثم ترسله العين','يتذوق اللسان الصوت','تستقبل العين الصوت'],0,'صعب'],
+ ['تريد معرفة خشونة جسم دون النظر إليه. ما أفضل طريقة؟',['الاستماع إليه','لمسه بحذر إذا كان آمنًا','شمه','تذوقه'],1,'صعب'],
+ ['أي موقف يتطلب أكثر من حاسة لدعم قرار آمن؟',['عبور الطريق مع النظر والاستماع','اختيار لون قلم','قراءة عنوان كتاب','تمييز ملمس ورقة'],0,'صعب'],
+ ['ما العبارة الأدق عن ضعف إحدى الحواس؟',['يستحيل فهم البيئة','يمكن الاستفادة من الحواس الأخرى ووسائل مساعدة','تتوقف كل الحواس','يتوقف الدماغ عن التفسير'],1,'صعب']
+ ].map(x=>({q:x[0],o:x[1],a:x[2],d:x[3]}));
+ let quizOrder=bank.map((_,i)=>i).sort(()=>Math.random()-.5),qi=0,locked=false,quizScore=0;
+ const drawQuiz=()=>{locked=false;const q=bank[quizOrder[qi]];el('extraQuizQuestion').textContent=q.q;el('quizCounter').textContent='السؤال '+(qi+1)+' من 25 | الصعوبة: '+q.d+' | النقاط: '+quizScore;el('extraQuizFeedback').textContent='';const box=el('extraQuizOptions');box.replaceChildren();q.o.forEach((opt,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='quiz-option';btn.textContent=opt;btn.addEventListener('click',()=>{if(locked)return;locked=true;if(i===q.a){btn.classList.add('correct');const pts=q.d==='صعب'?20:q.d==='متوسط'?15:10;quizScore+=pts;el('extraQuizFeedback').textContent='إجابة صحيحة! حصلت على '+pts+' نقطة.';data.correct++;award(pts)}else{btn.classList.add('wrong');el('extraQuizFeedback').textContent='إجابة غير صحيحة. الإجابة الصحيحة: '+q.o[q.a];data.errors.push({question:q.q,chosen:opt,answer:q.o[q.a]});save();renderErrors();box.children[q.a].classList.add('correct')}el('quizCounter').textContent='السؤال '+(qi+1)+' من 25 | الصعوبة: '+q.d+' | النقاط: '+quizScore});box.append(btn)})};
+ const nextQuiz=()=>{if(qi>=24){quizOrder=bank.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;quizScore=0;el('extraQuizFeedback').textContent='أكملت الأسئلة الـ25! بدأت مجموعة جديدة بترتيب مختلف.'}else qi++;drawQuiz()};
+ el('newQuiz').addEventListener('click',()=>{quizOrder=bank.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;quizScore=0;drawQuiz()});el('quizNext').addEventListener('click',nextQuiz);el('quizRead').addEventListener('click',()=>{const q=bank[quizOrder[qi]];safeSpeak(q.q+'. '+q.o.join('، '))});drawQuiz();
+
+ /* Interactive five-senses lab */
+ const lab=[
+  {q:'تريد معرفة لون التفاحة، أي حاسة تستخدم؟',o:['البصر','السمع','الشم','اللمس'],a:0},
+  {q:'تسمع صوت جرس المدرسة، أي حاسة تستخدم؟',o:['التذوق','السمع','البصر','اللمس'],a:1},
+  {q:'تتعرف على رائحة الزهور، أي حاسة تستخدم؟',o:['الشم','السمع','التذوق','البصر'],a:0},
+  {q:'تريد معرفة مذاق قطعة فاكهة، أي حاسة تستخدم؟',o:['اللمس','البصر','التذوق','السمع'],a:2},
+  {q:'تتعرف على أن سطحًا ناعم، أي حاسة تستخدم؟',o:['الشم','اللمس','السمع','التذوق'],a:1},
+  {q:'تعرفت على شكل مفتاح وأنت مغمض العينين. ما الحاسة المستخدمة؟',o:['اللمس','البصر','الشم','السمع'],a:0},
+  {q:'سمعت صفارة إنذار في الشارع. ما الحاسة التي نبهتك؟',o:['التذوق','السمع','اللمس','الشم'],a:1},
+  {q:'لاحظت تغير لون إشارة المرور. ما الحاسة الأساسية؟',o:['الشم','التذوق','البصر','اللمس'],a:2},
+  {q:'شعرت ببرودة الجو على جلدك. ما الحاسة المشاركة؟',o:['اللمس','السمع','التذوق','الشم'],a:0},
+  {q:'تعرفت على رائحة الخبز دون رؤيته. ما الحاسة؟',o:['البصر','الشم','السمع','اللمس'],a:1},
+  {q:'شاهدت كرة تتحرك باتجاهك. ما الحاسة التي تلاحظ حركتها؟',o:['البصر','الشم','التذوق','اللمس'],a:0},
+  {q:'شخص ينادي اسمك من خلفك. ما الحاسة التي استخدمتها أولًا؟',o:['اللمس','السمع','البصر','التذوق'],a:1},
+  {q:'رأيت الطعام وشممت رائحته ثم تذوقته. كم حاسة شاركت؟',o:['واحدة','اثنتان','ثلاث','خمس بالضرورة'],a:2},
+  {q:'وجدت عبوة مجهولة. ما التصرف الآمن؟',o:['تذوقها','استنشاقها','عدم لمسها أو شمها وإبلاغ بالغ','فتحها'],a:2},
+  {q:'تريد تمييز قماش خشن من ناعم دون النظر. ماذا تفعل؟',o:['تلمسهما بحذر','تستمع إليهما','تتذوقهما','تبحث عن رائحتهما'],a:0},
+  {q:'أنت في غرفة مظلمة وتريد معرفة لون كتاب. ما السبب؟',o:['ضعف الإضاءة يقلل الاستفادة من البصر','السمع لا يعمل','التذوق يتوقف','اللمس يغير اللون'],a:0},
+  {q:'لماذا لا ينبغي تذوق مادة تنظيف؟',o:['قد تكون ضارة أو سامة','التذوق لا يميز الطعم','البصر يمنع ذلك','السمع يتأثر'],a:0},
+  {q:'سمعت المطر ورأيت قطراته على النافذة. ما الحاستان؟',o:['الشم والتذوق','السمع والبصر','اللمس والتذوق','الشم واللمس'],a:1},
+  {q:'تعبر الطريق. ما التصرف الذي يستخدم أكثر من حاسة للسلامة؟',o:['النظر والاستماع لحركة المرور','إغماض العينين','الاعتماد على الشم فقط','الانشغال بالهاتف'],a:0}
+ ];
+ let li=0,labSolved=false;
+ const drawLab=()=>{
+  const q=lab[li];labSolved=false;el('labPrompt').textContent=q.q;el('labFeedback').textContent='الموقف '+(li+1)+' من '+lab.length;
+  const box=el('labChoices');box.replaceChildren();
+  q.o.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.textContent=opt;b.addEventListener('click',()=>{
+   if(labSolved)return;labSolved=true;[...box.children].forEach(x=>x.disabled=true);
+   if(i===q.a){b.classList.add('correct');el('labFeedback').textContent='ممتاز! اختيار صحيح، حصلت على 5 نقاط ⭐';award(5);data.correct++;save();dashboard()}
+   else{b.classList.add('wrong');box.children[q.a].classList.add('correct');el('labFeedback').textContent='مش مشكلة، جرّب موقفًا جديدًا. الإجابة الصحيحة: '+q.o[q.a];data.errors.push({question:q.q,chosen:opt,answer:q.o[q.a]});save();renderErrors()}
+  });box.append(b)});
+ };
+ el('labNext').addEventListener('click',()=>{li=(li+1)%lab.length;drawLab()});
+ el('labRead').addEventListener('click',()=>safeSpeak(lab[li].q));
+ drawLab();
+
+ el('clearErrors').addEventListener('click',()=>{data.errors=[];save();renderErrors()});
+ el('resetBasiraProgress').addEventListener('click',()=>{
+  if(!confirm('هل تريد إعادة ضبط النقاط والإجابات وسجل الأخطاء؟'))return;
+  data={...makeDefaults(),visited:[current]};save();dashboard();renderErrors();
+ });
+ /* Keep the dashboard in sync when learner changes lesson */
+ document.querySelectorAll('[data-page],#prevPage,#nextPage,#startLesson').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{markVisited();dashboard()},0)));
+ if(window.lucide)lucide.createIcons();
+})();
+
+</script>
+</body>
+</html>
